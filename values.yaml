@@ -1,6 +1,6 @@
 deployment:
   replicas: 4
-  imageVersion: latest
+  imageVersion: 1.21.6
 service:
   type: LoadBalancer
   servicePort: 80
