@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+  labels:
+    app: nginx
+    purpose: nginx-service
+spec:
+    type: {{ .Values.service.type }}
+    selector:
+      app: nginx
+      purpose: nginx-service
+    ports:
+      - protocol: TCP  
+        port: {{ .Values.service.servicePort }}
+        targetPort: 80
+        nodePort: 30080
